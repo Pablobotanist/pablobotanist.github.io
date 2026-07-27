@@ -1,0 +1,9 @@
+There's a particular joy in finding not just one strange fossil, but an entire ecosystem's worth of them — a cast of characters that, by every conventional rule, shouldn't share the same stage. That's what greeted us on the eastern shore of the Dead Sea in Jordan, in a rock unit called the Umm Irna Formation, laid down some 252 million years ago in the final act of the Permian, just before Earth's most catastrophic mass extinction.
+
+Plant fossils from this time usually sort into geographic clubs: Cathaysian floras in East Asia with their gigantopterids, Euramerican floras dominated by conifers like *Ullmannia*, and Gondwanan floras home to *Glossopteris* and *Dicroidium*. These are supposed to be separate stories. In the Umm Irna Formation, all three shake hands at once. Gigantopterids grow alongside *Glossopteris*. A conifer last seen in Oman millions of years earlier turns up here as a "Lazarus taxon." Meanwhile Bennettitales and *Dicroidium*'s family, Umkomasiaceae, arrive decades before their supposed debut — old lineages lingering, new ones arriving early, all in the same sediment.
+
+We can tell this with confidence because cuticle preservation here is exceptional, letting us match isolated leaves to their actual pollen organs and seeds — pairing *Dicroidium* fronds with *Pteruchus* pollen organs and *Umkomasia* seed pods, reconstructing whole plants rather than scattered parts.
+
+The rocks themselves — sun-cracked mudstones, braided river signatures — show a patchwork landscape, swampy in places, parched in others, which may explain why so many floral traditions coexisted. Tellingly, peltasperms, common elsewhere in the Northern Hemisphere, are conspicuously absent.
+
+The Umm Irna flora is a snapshot of the tropics acting as both melting pot and incubator — relics lingering, prototypes rehearsing — forcing a rethink of how cleanly we can separate the Permian world from the one that followed.

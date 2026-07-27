@@ -1,0 +1,9 @@
+Sometimes a fossil's name tells its own story. _Cryptokerpia sarlaccophora_ honors palaeobotanist Hans Kerp — and, more playfully, the sarlacc, the tentacle-ringed sand monster from Star Wars. Once you see why, you can't unsee it.
+
+The fossil is a slender leaf fragment, barely 15mm long, from the Late Permian Umm Irna Formation in Jordan — the kind of scrap usually filed as "unidentifiable conifer." But under the microscope, its stomata — the pores plants breathe through — aren't flush with the surface like normal. They're buried in deep crypts, each ringed by 9–12 wedge-shaped cells angled upward like a crater, lined with two overlapping tiers of hollow papillae. Nothing this elaborate had been documented before in any plant, living or extinct.
+
+This isn't decoration — it's drought-proofing. Sinking stomata into deep, hair-lined pits traps a humid microclimate at the pore's mouth, slowing water loss. It's a strategy best known from conifers tens of millions of years later, in the hot Cretaceous. Finding it fully formed in the Permian pushes this adaptation's history back dramatically.
+
+Cryptokerpia is rare and fragmentary here, suggesting it didn't grow on the floodplain itself but somewhere drier and higher nearby, occasionally swept downhill and buried with its floodplain neighbors. That makes it a rare window into a "hinterland" ecosystem otherwise invisible in the fossil record.
+
+We can't say for certain what kind of plant it was — likely a conifer, but nothing quite matches it. What we do have is a small, unassuming fragment hiding one of the most elaborate microscopic structures ever found in a Permian plant — quietly waiting 252 million years for someone to notice its resemblance to a desert monster, and to realize its real story might be even better than the joke in its name.

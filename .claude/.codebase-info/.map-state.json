@@ -1,0 +1,17 @@
+{
+  "tool": "codebase-mapper",
+  "version": "2.2.0",
+  "mappedAt": "2026-07-10",
+  "gitCommit": null,
+  "documents": [
+    "INDEX.md",
+    "architecture.md",
+    "tech-landscape.md",
+    "directory-structure.md",
+    "entry-points.md",
+    "modules.md",
+    "patterns.md",
+    "coding-style.md",
+    "onboarding.md"
+  ]
+}
