@@ -1,8 +1,8 @@
 {
   "tool": "codebase-mapper",
   "version": "2.2.0",
-  "mappedAt": "2026-07-10",
-  "gitCommit": null,
+  "mappedAt": "2026-07-27",
+  "gitCommit": "13d5a83",
   "documents": [
     "INDEX.md",
     "architecture.md",

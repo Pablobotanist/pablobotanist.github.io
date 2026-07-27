@@ -1,6 +1,6 @@
 # Patterns
 
-*Last Updated: 2026-07-10*
+*Last Updated: 2026-07-27*
 
 ## Templating — dc-runtime
 
@@ -25,6 +25,12 @@ Language is stored in `state.lang` and persisted to `localStorage` (`pb_lang`). 
 ## Image extension fallback
 
 `componentDidMount` registers a capturing `error` listener on `document`. If a `story_images/` image fails to load, it tries the other extension (`.png` ↔ `.jpg`). The `data-fb` attribute prevents infinite retry loops.
+
+## Research project cards — optional external link
+
+Each entry in `c.research.projects` may include `href` + `linkLabel`; the card template renders
+an `<sc-if value="{{ !!p.href }}">` block with an `↗` link only when `href` is present. Used for
+projects with a live external resource (e.g. Project 04 / Theca → Railway demo).
 
 ## Publications — async load + genus italicisation
 
