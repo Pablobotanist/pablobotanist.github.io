@@ -1,6 +1,6 @@
 # Modules
 
-*Last Updated: 2026-07-10*
+*Last Updated: 2026-07-27*
 
 ## `support.js` — dc-runtime
 
@@ -33,12 +33,12 @@ ES module, loaded at runtime via `import()`. Exports:
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `year` | yes | String, e.g. `'2025'` |
+| `year` | yes | String, e.g. `'2025'` (or `'In press'`) |
 | `title` | yes | Full title (genus names auto-italicised by `_ital()`) |
 | `authors` | yes | Author list string |
 | `venue` | yes | Journal + volume |
-| `href` | yes | DOI or URL |
-| `link` | yes | Button label, e.g. `'DOI'` |
+| `href` | no | DOI or URL — omit for in-press entries with no DOI yet; the button is hidden via `<sc-if value="{{ !!p.href }}">` when absent |
+| `link` | no | Button label, e.g. `'DOI'` — only rendered when `href` is set |
 | `plain` | no | Filename stem in `content/plain/` — enables the "Plain language" drawer button |
 
 ---

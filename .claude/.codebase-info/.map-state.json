@@ -2,7 +2,7 @@
   "tool": "codebase-mapper",
   "version": "2.2.0",
   "mappedAt": "2026-07-27",
-  "gitCommit": "13d5a83",
+  "gitCommit": "d39b3d5",
   "documents": [
     "INDEX.md",
     "architecture.md",

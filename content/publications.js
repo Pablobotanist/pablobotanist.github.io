@@ -7,8 +7,10 @@
      title    "Full article title"            (genus names auto-italicise)
      authors  "Blomenkemper P., Kerp H., ..." author list
      venue    "Journal name, volume"          shown in italics
-     href     "https://doi.org/..."           where the button links to
-     link     "DOI"                            the little button's label
+     href     "https://doi.org/..."  (OPTIONAL) where the button links to.
+                                                Omit for in-press papers with no DOI yet
+                                                -> the button is hidden automatically.
+     link     "DOI"                (OPTIONAL) the little button's label (only shown if href is set)
      plain    "hidden_cradle"    (OPTIONAL)   -> adds a "Plain language" button.
                                                 The value is the file name (no
                                                 extension) inside content/plain/
