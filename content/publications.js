@@ -22,7 +22,7 @@
    ============================================================================ */
 
 export const publications = [
-  { year: 'In press', title: 'A scale for assessing the severity of pyrite oxidation of coal balls (permineralized peat)', authors: 'Rosko E.A., Anand A.L., Blomenkemper P., Donovan M.P.', venue: 'In press · expected 2026' },
+  { year: 'In press', title: 'A scale for assessing the severity of pyrite oxidation of coal balls (permineralized peat)', authors: 'Rosko E.A., Anand A.L., Blomenkemper P., Donovan M.P.', venue: 'Geological Curator · in press, expected 2026', plain: '2026_coalballs' },
 
   { year: '2025', title: 'Cretaceous amber of Ecuador unveils new insights into South America\u2019s Gondwanan forests', authors: 'Delcl\u00f2s X., Pe\u00f1alver E., Jaramillo C., Cadena E., Menor-Salv\u00e1n C., Rom\u00e1n J.L., Casta\u00f1o-Cardona R.F., Peris D., Carvalho M., Quiroz-Cabascango D., Carvalho M.R., Blomenkemper P., Herrera F., Santamarina P., Santer M., Carrera G., Sol\u00f3rzano-Kraemer M.M.', venue: 'Communications Earth & Environment', href: 'https://doi.org/10.1038/s43247-025-02625-2', link: 'DOI' },
 
