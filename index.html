@@ -201,7 +201,9 @@
             <div style="color: #8a7a5f; font-size: 13px; font-style: italic; margin-top: 2px; position: relative">{{ p.venue }}</div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
-            <a href="{{ p.href }}" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#3f5d3a;white-space:nowrap;border:1px solid rgba(63,93,58,0.4);padding:6px 12px;border-radius:999px" style-hover="background:#3f5d3a;color:#f4eee2">{{ p.link }} ↗</a>
+            <sc-if value="{{ !!p.href }}" hint-placeholder-val="{{ true }}">
+              <a href="{{ p.href }}" target="_blank" rel="noopener" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#3f5d3a;white-space:nowrap;border:1px solid rgba(63,93,58,0.4);padding:6px 12px;border-radius:999px" style-hover="background:#3f5d3a;color:#f4eee2">{{ p.link }} ↗</a>
+            </sc-if>
             <sc-if value="{{ p.hasPlain }}" hint-placeholder-val="{{ false }}">
               <button type="button" onClick="{{ p.openPlain }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#6a5b2f;white-space:nowrap;border:1px solid rgba(201,164,92,0.65);background:transparent;padding:6px 12px;border-radius:999px;cursor:pointer" style-hover="background:#c9a45c;color:#241d15">Plain language</button>
             </sc-if>

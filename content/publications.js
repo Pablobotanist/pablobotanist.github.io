@@ -20,6 +20,8 @@
    ============================================================================ */
 
 export const publications = [
+  { year: 'In press', title: 'A scale for assessing the severity of pyrite oxidation of coal balls (permineralized peat)', authors: 'Rosko E.A., Anand A.L., Blomenkemper P., Donovan M.P.', venue: 'In press · expected 2026' },
+
   { year: '2025', title: 'Cretaceous amber of Ecuador unveils new insights into South America\u2019s Gondwanan forests', authors: 'Delcl\u00f2s X., Pe\u00f1alver E., Jaramillo C., Cadena E., Menor-Salv\u00e1n C., Rom\u00e1n J.L., Casta\u00f1o-Cardona R.F., Peris D., Carvalho M., Quiroz-Cabascango D., Carvalho M.R., Blomenkemper P., Herrera F., Santamarina P., Santer M., Carrera G., Sol\u00f3rzano-Kraemer M.M.', venue: 'Communications Earth & Environment', href: 'https://doi.org/10.1038/s43247-025-02625-2', link: 'DOI' },
 
   { year: '2025', title: 'The Late Permian (Changhsingian) age of the Umm Irna Formation, Dead Sea region, Jordan. Comment on: Triassic sporomorph data for the Umm Irna Formation (Ahmad et al.)', authors: 'Kerp H., Abu Hamad A., Stephenson M.H., Jardine P.E., Blomenkemper P., Bomfleur B.', venue: 'Neues Jahrbuch f\u00fcr Geologie und Pal\u00e4ontologie, Abhandlungen', href: 'https://doi.org/10.1127/njgpa/1254', link: 'DOI' },
