@@ -22,6 +22,7 @@
   @keyframes pbFade { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @keyframes pbDrawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
   @keyframes pbOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pbLightboxIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 </style>
 </helmet>
 
@@ -35,9 +36,8 @@
       <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#8a7a5f">{{ c.nav.role }}</span>
     </a>
     <div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:14px 24px;font-size:13.5px;letter-spacing:0.02em" data-navlinks="">
-      <a href="#story" style="color:#4a3f31">{{ c.nav.story }}</a>
-      <a href="#research" style="color:#4a3f31">{{ c.nav.research }}</a>
       <a href="#cv" style="color:#4a3f31">{{ c.nav.cv }}</a>
+      <a href="#research" style="color:#4a3f31">{{ c.nav.research }}</a>
       <a href="#publications" style="color:#4a3f31">{{ c.nav.pubs }}</a>
       <a href="#contact" style="color:#4a3f31">{{ c.nav.contact }}</a>
     </div>
@@ -54,66 +54,73 @@
       <h1 style="font-family:'Spectral',serif;font-weight:600;font-size:clamp(44px,7.5vw,104px);line-height:0.98;letter-spacing:-0.02em;margin:0;color:#fbf7ee;text-shadow:0 2px 30px rgba(0,0,0,0.4);text-wrap:balance">{{ c.hero.title }}</h1>
       <p style="max-width:640px;margin:26px 0 0;font-size:clamp(16px,1.6vw,20px);line-height:1.55;color:#f4eee2;text-shadow:0 1px 14px rgba(0,0,0,0.5)">{{ c.hero.sub }}</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px">
-        <a href="#story" style="padding:14px 26px;background:#3f5d3a;color:#f4eee2;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.02em">{{ c.hero.cta1 }}</a>
+        <a href="#cv" style="padding:14px 26px;background:#3f5d3a;color:#f4eee2;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.02em">{{ c.nav.cv }}</a>
         <a href="#research" style="padding:14px 26px;background:rgba(251,247,238,0.9);color:#2b241c;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.02em">{{ c.nav.research }}</a>
-        <a href="#cv" style="padding:14px 26px;background:rgba(251,247,238,0.9);color:#2b241c;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.02em">{{ c.nav.cv }}</a>
         <a href="#publications" style="padding:14px 26px;background:rgba(251,247,238,0.9);color:#2b241c;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.02em">{{ c.nav.pubs }}</a>
         <a href="#contact" style="padding:14px 26px;background:rgba(251,247,238,0.9);color:#2b241c;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0.02em">{{ c.nav.contact }}</a>
       </div>
     </div>
-    <div style="position:relative;z-index:2;margin-top:52px;display:flex;align-items:center;gap:12px;color:#4a3f31;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase">
-      <span style="display:inline-block;animation:pbFloat 2.2s ease-in-out infinite">↓</span> {{ c.hero.scroll }}
-    </div>
   </header>
 
-  <!-- ===== STORY (scroll-driven) ===== -->
-  <section id="story" data-story-section="" data-screen-label="Story" style="position:relative;background:#221d15">
-    <!-- intro band -->
-    <div style="max-width:820px;margin:0 auto;padding:120px 40px 40px;text-align:center">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#c9a45c;margin-bottom:18px">{{ c.story.kicker }}</div>
-      <h2 style="font-family:'Spectral',serif;font-weight:500;font-size:clamp(30px,4.4vw,56px);line-height:1.05;color:#f4eee2;margin:0;text-wrap:balance">{{ c.story.title }}</h2>
-      <p style="margin:22px auto 0;max-width:600px;color:#b9ad97;font-size:17px">{{ c.story.intro }}</p>
-    </div>
-
-    <!-- sticky stage + steps -->
-    <div style="position:relative">
-      <!-- sticky visual -->
-      <div style="position:sticky;top:0;height:100vh;overflow:hidden">
-        <sc-for list="{{ frames }}" as="s" hint-placeholder-count="9">
-          <div style="position:absolute;inset:0;transition:opacity 0.7s ease;opacity:{{ s.opacity }};pointer-events:{{ s.pe }};background:#221d15">
-            <img src="{{ s.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+  <!-- ===== CV ===== -->
+  <section id="cv" data-screen-label="CV" style="background:#e7ddca;padding:110px 40px">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px">
+      <div style="display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:56px" data-cvgrid="">
+        <!-- left: profile -->
+        <div>
+          <div style="width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;margin-bottom:22px;border:1px solid rgba(43,36,28,0.14)">
+            <img src="story_images/portrait.jpg" alt="Patrick Blomenkemper" style="width:100%;height:100%;object-fit:cover;display:block">
           </div>
-        </sc-for>
-        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(20,16,11,0.86) 0%, rgba(20,16,11,0.5) 42%, rgba(20,16,11,0.05) 72%)"></div>
-        <!-- deep-time readout -->
-        <div style="position:absolute;left:40px;bottom:40px;pointer-events:none">
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#c9a45c">{{ activeAgo }}</div>
-          <div style="font-family:'Spectral',serif;font-weight:300;font-size:{{ activeMaSize }};line-height:0.9;color:#f4eee2">{{ activeMa }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#8a7a5f;margin-bottom:10px">{{ c.cv.kicker }}</div>
+          <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:34px;margin:0 0 16px;line-height:1.05">{{ c.cv.title }}</h2>
+          <p style="margin:0 0 22px;color:#5c4f3e;font-size:14.5px;line-height:1.6">{{ c.cv.summary }}</p>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+            <div><span style="color:#8a7a5f">{{ c.cv.fieldLabel }}:</span> {{ c.cv.field }}</div>
+            <a href="https://orcid.org/0000-0003-3641-6318" target="_blank" rel="noopener">ORCID · 0000-0003-3641-6318</a>
+          </div>
+          <a href="Patrick-Blomenkemper-CV.pdf" download="" style="display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:12px 20px;background:#3f5d3a;color:#f4eee2;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:0.02em;width:fit-content" style-hover="background:#324a2e">↓ {{ c.cv.download }}</a>
         </div>
-        <!-- progress rail -->
-        <div style="position:absolute;right:34px;top:50%;transform:translateY(-50%);width:3px;height:180px;background:rgba(244,238,226,0.18);border-radius:3px;overflow:hidden">
-          <div style="position:absolute;left:0;top:0;width:100%;background:#c9a45c;height:{{ progressPct }}"></div>
-        </div>
-      </div>
-      <!-- text steps overlaid via negative margin -->
-      <div style="position:relative;margin-top:-100vh;pointer-events:none">
-        <sc-for list="{{ frames }}" as="s" hint-placeholder-count="9">
-          <div data-story-step="" style="min-height:100vh;display:flex;align-items:center;padding:0 40px;pointer-events:none">
-            <sc-if value="{{ s.hasText }}" hint-placeholder-val="{{ true }}">
-              <div style="max-width:460px;background:rgba(20,16,11,0.55);backdrop-filter:blur(2px);padding:34px;border-left:2px solid #c9a45c;border-radius:2px;pointer-events:auto">
-                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#c9a45c;margin-bottom:14px">{{ s.tag }}</div><h3 style="font-family:'Spectral',serif;font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.08;color:#f7f2e7;margin:0 0 16px">{{ s.head }}</h3>
-                <p style="margin: 0; color: #ddd3bf; font-size: 17px; line-height: 1.62; font-style: normal">{{ s.bodyNode }}</p>
+        <!-- right: timeline columns -->
+        <div style="display:flex;flex-direction:column;gap:40px">
+          <sc-for list="{{ c.cv.blocks }}" as="b" hint-placeholder-count="3">
+            <div>
+              <h3 style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3f5d3a;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid rgba(43,36,28,0.18)">{{ b.heading }}</h3>
+              <div style="display:flex;flex-direction:column;gap:18px">
+                <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
+                  <div style="display:grid;grid-template-columns:96px 1fr;gap:18px">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a7a5f;padding-top:2px">{{ it.when }}</div>
+                    <div>
+                      <div style="font-family:'Spectral',serif;font-weight:600;font-size:17px;line-height:1.2">{{ it.what }}</div><div style="color:#5c4f3e;font-size:14px;margin-top:2px">{{ it.where }}</div>
+                    </div>
+                  </div>
+                </sc-for>
               </div>
-            </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STORY HIGHLIGHTS ===== -->
+  <section id="highlights" data-screen-label="Story" style="background:#221d15;color:#f4eee2;padding:96px 40px">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:34px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#c9a45c">{{ c.story.kicker }}</div>
+        <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:clamp(30px,4.4vw,54px);line-height:1.05;letter-spacing:-0.02em;margin:0">{{ c.story.title }}</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:rgba(244,238,226,0.82)">{{ c.story.intro }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px" data-hlgrid="">
+        <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="4">
+          <div onClick="{{ h.open }}" style="aspect-ratio:4/5;border-radius:12px;overflow:hidden;border:1px solid rgba(244,238,226,0.18);cursor:zoom-in;position:relative;z-index:1;transition:transform 0.3s ease, box-shadow 0.3s ease" style-hover="transform:scale(1.12);z-index:5;box-shadow:0 20px 50px rgba(0,0,0,0.45)">
+            <img src="story_images/{{ h.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
           </div>
         </sc-for>
       </div>
-    </div>
-
-    <!-- story payoff -->
-    <div style="max-width:760px;margin:0 auto;padding:70px 40px 120px;text-align:center">
-      <p style="font-family:'Spectral',serif;font-style:italic;font-weight:400;font-size:clamp(22px,3vw,34px);line-height:1.35;color:#f4eee2;margin:0;text-wrap:balance">{{ c.story.payoff }}</p>
-      <div style="margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a7a5f">— Alfred Traverse</div>
+      <div>
+        <p style="margin:0;font-family:'Spectral',serif;font-style:italic;font-size:clamp(20px,2.6vw,32px);line-height:1.3;color:#f4eee2;max-width:760px">{{ c.story.payoff }}</p>
+        <p style="margin:10px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;color:rgba(244,238,226,0.55)">— Alfred Traverse</p>
+      </div>
     </div>
   </section>
 
@@ -142,47 +149,6 @@
           </sc-if>
         </div>
       </sc-for>
-    </div>
-  </section>
-
-  <!-- ===== CV ===== -->
-  <section id="cv" data-screen-label="CV" style="background:#e7ddca;padding:110px 40px">
-    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px">
-      <div style="display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:56px" data-cvgrid="">
-        <!-- left: profile -->
-        <div>
-          <div style="width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;margin-bottom:22px;border:1px solid rgba(43,36,28,0.14)">
-            <img src="story_images/portrait.jpg" alt="Patrick Blomenkemper" style="width:100%;height:100%;object-fit:cover;display:block">
-          </div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#8a7a5f;margin-bottom:10px">{{ c.cv.kicker }}</div>
-          <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:34px;margin:0 0 16px;line-height:1.05">{{ c.cv.title }}</h2>
-          <p style="margin:0 0 22px;color:#5c4f3e;font-size:14.5px;line-height:1.6">{{ c.cv.summary }}</p>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">
-            <div><span style="color:#8a7a5f">{{ c.cv.fieldLabel }}:</span> {{ c.cv.field }}</div>
-            <div><span style="color:#8a7a5f">{{ c.cv.affLabel }}:</span> {{ c.cv.affiliation }}</div>
-            <a href="https://orcid.org/0000-0003-3641-6318" target="_blank" rel="noopener">ORCID · 0000-0003-3641-6318</a>
-          </div>
-          <a href="Patrick-Blomenkemper-CV.pdf" download="" style="display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:12px 20px;background:#3f5d3a;color:#f4eee2;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:0.02em;width:fit-content" style-hover="background:#324a2e">↓ {{ c.cv.download }}</a>
-        </div>
-        <!-- right: timeline columns -->
-        <div style="display:flex;flex-direction:column;gap:40px">
-          <sc-for list="{{ c.cv.blocks }}" as="b" hint-placeholder-count="3">
-            <div>
-              <h3 style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#3f5d3a;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid rgba(43,36,28,0.18)">{{ b.heading }}</h3>
-              <div style="display:flex;flex-direction:column;gap:18px">
-                <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="3">
-                  <div style="display:grid;grid-template-columns:96px 1fr;gap:18px">
-                    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8a7a5f;padding-top:2px">{{ it.when }}</div>
-                    <div>
-                      <div style="font-family:'Spectral',serif;font-weight:600;font-size:17px;line-height:1.2">{{ it.what }}</div><div style="color:#5c4f3e;font-size:14px;margin-top:2px">{{ it.where }}</div>
-                    </div>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -264,18 +230,22 @@
     </div>
   </sc-if>
 
+  <!-- ===== IMAGE LIGHTBOX ===== -->
+  <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;background:rgba(15,12,8,0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:zoom-out;animation:pbOverlayIn 0.28s ease both">
+      <img src="{{ lightboxSrc }}" alt="" style="max-width:88vw;max-height:72vh;border-radius:16px;box-shadow:0 40px 100px rgba(0,0,0,0.55);animation:pbLightboxIn 0.28s ease both">
+      <div style="max-width:640px;text-align:center;font-size:14.5px;line-height:1.5;color:rgba(244,238,226,0.88);background:rgba(43,36,28,0.55);border:1px solid rgba(244,238,226,0.16);border-radius:10px;padding:12px 20px;animation:pbLightboxIn 0.34s ease both">{{ lightboxCaption }}</div>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:820}}">
 class Component extends DCLogic {
-  state = { lang: 'en', activeStep: 0, progress: 0, plainOpen: false, plainTitleNode: null, plainParas: [], pubData: [], outreachData: [] };
+  state = { lang: 'en', plainOpen: false, plainTitleNode: null, plainParas: [], pubData: [], outreachData: [], highlights: [], lightboxOpen: false, lightboxSrc: '', lightboxCaption: '' };
 
   componentDidMount() {
     try { const l = localStorage.getItem('pb_lang'); if (l === 'en' || l === 'de') this.setState({ lang: l }); } catch (e) {}
-    this._onScroll = () => this.updateStory();
-    window.addEventListener('scroll', this._onScroll, { passive: true });
-    window.addEventListener('resize', this._onScroll);
-    this._raf = requestAnimationFrame(() => this.updateStory());
     // reveal nav links on wider viewports
     this._applyResponsive();
     window.addEventListener('resize', this._applyResponsive);
@@ -283,6 +253,11 @@ class Component extends DCLogic {
     import('./content/publications.js')
       .then(m => this.setState({ pubData: m.publications || [], outreachData: m.outreach || [] }))
       .catch(e => { console.warn('Could not load content/publications.js', e); });
+    // Load story-highlight gallery captions from content/highlights.md (edit that file to update them)
+    fetch('content/highlights.md')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(txt => this.setState({ highlights: this._parseHighlights(txt) }))
+      .catch(e => { console.warn('Could not load content/highlights.md', e); });
     // Image fallback: if a story_images file is missing, try the other extension (.png <-> .jpg)
     this._imgErr = (e) => {
       const el = e.target;
@@ -306,11 +281,20 @@ class Component extends DCLogic {
       })
       .catch(() => this.setState({ plainParas: ['Could not load this summary \u2014 check that content/plain/' + key + '.md exists.'] }));
   }
+
+  // Parses content/highlights.md: blocks introduced by "### <filename>",
+  // followed by a caption paragraph shown in the lightbox for that image.
+  _parseHighlights(txt) {
+    return txt.split(/^###\s+/m).slice(1).map(block => {
+      const nl = block.indexOf('\n');
+      const img = (nl === -1 ? block : block.slice(0, nl)).trim();
+      const caption = (nl === -1 ? '' : block.slice(nl + 1)).replace(/\s+/g, ' ').trim();
+      return { img, caption };
+    });
+  }
+
   componentWillUnmount() {
-    window.removeEventListener('scroll', this._onScroll);
-    window.removeEventListener('resize', this._onScroll);
     window.removeEventListener('resize', this._applyResponsive);
-    if (this._raf) cancelAnimationFrame(this._raf);
     if (this._imgErr) document.removeEventListener('error', this._imgErr, true);
   }
 
@@ -318,33 +302,7 @@ class Component extends DCLogic {
     const wide = window.innerWidth >= 860;
     const cv = document.querySelector('[data-cvgrid]');
     if (cv) cv.style.gridTemplateColumns = wide ? 'minmax(240px,320px) 1fr' : 'minmax(0,1fr)';
-    document.querySelectorAll('[data-storychapter]').forEach(el => {
-      el.style.gridTemplateColumns = wide ? '1fr 1fr' : '1fr';
-    });
   };
-
-  updateStory() {
-    const steps = Array.from(document.querySelectorAll('[data-story-step]'));
-    if (!steps.length) return;
-    const mid = window.innerHeight / 2;
-    let best = 0, bestDist = Infinity;
-    steps.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      const c = r.top + r.height / 2;
-      const d = Math.abs(c - mid);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
-    const sec = document.querySelector('[data-story-section]');
-    let prog = 0;
-    if (sec) {
-      const r = sec.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      prog = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-    }
-    if (best !== this.state.activeStep || Math.abs(prog - this.state.progress) > 0.004) {
-      this.setState({ activeStep: best, progress: prog });
-    }
-  }
 
   _ital(str) {
     const s = String(str);
@@ -366,37 +324,34 @@ class Component extends DCLogic {
   _content() {
     return {
       en: {
-        nav: { role: 'Palaeobotanist · PhD', story: 'The Story', research: 'Research', cv: 'CV', pubs: 'Publications', contact: 'Contact' },
+        nav: { role: 'Palaeobotanist · PhD', research: 'Research', cv: 'CV', pubs: 'Publications', contact: 'Contact' },
         hero: {
           kicker: 'Palaeobotany · Deep-time plant evolution',
           title: 'Exploring the last words of vanished forests.',
           sub: 'I am Patrick Blomenkemper, a palaeobotanist. I study fossil leaves from 250 million years ago to understand how plants survived Earth’s greatest catastrophe — and quietly re-invented the world that came next.',
-          cta1: 'Scroll the story', cta2: 'For researchers', scroll: 'Begin'
         },
         story: {
           kicker: 'A story in deep time',
           title: 'The Plants that outlived the Apocalypse',
-          intro: 'Scroll slowly. This is a true story, told in plain language — how a handful of mummified leaves from the Dead Sea rewrote when the Triassic plant world began.',
-          agoLabel: 'million years ago',
-          dropHint: 'drop a photo for this scene here',
+          intro: 'A handful of highlights from a longer story — how a handful of mummified leaves from the Dead Sea rewrote when the Triassic plant world began. Click a picture to see it full-size.',
           payoff: '\u201CPlant evolution dances to a different beat.\u201D'
         },
         research: {
           kicker: 'For colleagues & institutions',
-          title: 'Current research',
+          title: 'Current projects',
           lead: 'Cuticle-based systematic palaeobotany of Permian\u2013Triassic equatorial floras, with a focus on the early radiation of Mesozoic seed-plant lineages.',
           projects: [
             { tag: 'PROJECT 01', title: 'The Umm Irna flora, Dead Sea, Jordan', body: 'Systematic description of an upper Permian lowland flora that mixes Cathaysian, Gondwanan and Euramerican taxa within single beds — a taphonomic window onto seasonally dry equatorial Pangea.', tags: ['Lopingian', 'Umm Irna Fm.', 'Cuticle analysis'] },
             { tag: 'PROJECT 02', title: 'Whole-plant reconstruction of Dicroidium', body: 'Linking dispersed corystospermalean foliage with fertile organs and cuticles to reconstruct the earliest Dicroidium plants, which predate their classic Gondwanan Triassic record.', tags: ['Corystospermales', 'Whole-plant concept'] },
             { tag: 'PROJECT 03', title: 'Early radiation of Bennettitales', body: 'Documenting bennettitalean leaves from the Permian of equatorial Pangea, pushing the origin of this iconic Mesozoic gymnosperm group back into the Palaeozoic.', tags: ['Bennettitales', 'Gymnosperms'] },
-            { tag: 'PROJECT 04', title: 'Θήκη [Theca] — a fossil collection database', body: 'A purpose-built collection-management system for palaeobotanical specimens: multi-identification support, hierarchical storage locations with QR labels, tamper-proof audit logging, and advanced taxonomic and stratigraphic search — built to replace spreadsheet-based curation.', tags: ['PostgreSQL', 'FastAPI', 'React'], href: 'https://fossil-db.up.railway.app/', linkLabel: 'Live demo' }
+            { tag: 'PROJECT 04', title: 'Θήκη [Theca] — a fossil collection database', body: 'A purpose-built collection-management system for palaeobotanical specimens, intended for small to medium-sized collections (≤100,000 objects): multi-identification support, hierarchical storage locations with QR labels, tamper-proof audit logging, and advanced taxonomic and stratigraphic search — built to replace spreadsheet-based curation.', tags: ['PostgreSQL', 'FastAPI', 'React'], href: 'https://fossil-db.up.railway.app/', linkLabel: 'Live demo' }
           ]
         },
         cv: {
           kicker: 'Curriculum vitae', title: 'Patrick Blomenkemper, PhD',
           summary: 'Palaeobotanist specialising in the cuticular analysis of late Palaeozoic and Mesozoic gymnosperms and the evolutionary turnover across the Permian\u2013Triassic boundary.',
           fieldLabel: 'Field', field: 'Palaeobotany · Palynology',
-          affLabel: 'Affiliation', affiliation: 'Institute of Geology & Palaeontology \u2013 Palaeobotany, University of M\u00fcnster', download: 'Download full CV',
+          download: 'Download full CV',
           blocks: [
             { heading: 'Education', items: [
               { when: 'PhD', what: 'Dr. rer. nat. Geosciences', where: 'University of Münster — The late Permian Flora of the Dead Sea Region, Jordan' },
@@ -430,37 +385,34 @@ class Component extends DCLogic {
         }
       },
       de: {
-        nav: { role: 'Pal\u00e4obotaniker · Dr.', story: 'Die Geschichte', research: 'Forschung', cv: 'Lebenslauf', pubs: 'Publikationen', contact: 'Kontakt' },
+        nav: { role: 'Pal\u00e4obotaniker · Dr.', research: 'Forschung', cv: 'Lebenslauf', pubs: 'Publikationen', contact: 'Kontakt' },
         hero: {
           kicker: 'Pal\u00e4obotanik · Pflanzenevolution der Erdgeschichte',
           title: 'Die letzten Worte verschwundener W\u00e4lder lesen.',
-          sub: 'Ich bin Patrick Blomenkemper, Pal\u00e4obotaniker. Ich untersuche fossile Bl\u00e4tter aus einer Zeit vor 250 Millionen Jahren \u2014 um zu verstehen, wie Pflanzen die gr\u00f6\u00dfte Katastrophe der Erde \u00fcberlebten und dabei leise die Welt danach erfanden.',
-          cta1: 'Geschichte scrollen', cta2: 'F\u00fcr Forschende', scroll: 'Start'
+          sub: 'Ich bin Patrick Blomenkemper, Pal\u00e4obotaniker. Ich untersuche fossile Bl\u00e4tter aus einer Zeit vor 250 Millionen Jahren \u2014 um zu verstehen, wie Pflanzen die gr\u00f6\u00dfte Katastrophe der Erde \u00fcberlebten und dabei leise die Welt danach erfanden.'
         },
         story: {
           kicker: 'Eine Geschichte aus der Tiefenzeit',
           title: 'Der Wald, der die Apokalypse \u00fcberlebte',
-          intro: 'Scrolle langsam. Dies ist eine wahre Geschichte, einfach erz\u00e4hlt \u2014 wie eine Handvoll mumifizierter Bl\u00e4tter vom Toten Meer neu geschrieben hat, wann die moderne Pflanzenwelt begann.',
-          agoLabel: 'Millionen Jahre',
-          dropHint: 'Foto f\u00fcr diese Szene hier ablegen',
+          intro: 'Einige Ausschnitte aus einer l\u00e4ngeren Geschichte \u2014 wie eine Handvoll mumifizierter Bl\u00e4tter vom Toten Meer neu geschrieben hat, wann die moderne Pflanzenwelt begann. Klicken Sie auf ein Bild, um es in voller Gr\u00f6\u00dfe zu sehen.',
           payoff: '\u201CPlant evolution dances to a different beat.\u201D'
         },
         research: {
           kicker: 'F\u00fcr Kolleg:innen & Institute',
-          title: 'Aktuelle Forschung',
+          title: 'Aktuelle Projekte',
           lead: 'Kutikelbasierte systematische Pal\u00e4obotanik permo-triassischer \u00e4quatorialer Floren, mit Fokus auf die fr\u00fche Radiation mesozoischer Samenpflanzen.',
           projects: [
             { tag: 'PROJEKT 01', title: 'Die Umm-Irna-Flora, Totes Meer, Jordanien', body: 'Systematische Beschreibung einer oberpermischen (changhsingischen) Tieflandflora, die kathaysische, gondwanische und euramerische Taxa in einzelnen Schichten vereint \u2014 ein taphonomisches Fenster in das saisonal trockene \u00e4quatoriale Pangaea.', tags: ['Lopingium', 'Umm-Irna-Fm.', 'Kutikelanalyse'] },
             { tag: 'PROJEKT 02', title: 'Ganzpflanzen-Rekonstruktion von Dicroidium', body: 'Verkn\u00fcpfung dispers erhaltener korystospermer Wedel mit fertilen Organen und Kutikeln zur Rekonstruktion der \u00e4ltesten Dicroidium-Pflanzen, die \u00e4lter sind als der klassische gondwanische Trias-Bestand.', tags: ['Corystospermales', 'Ganzpflanzen-Konzept'] },
             { tag: 'PROJEKT 03', title: 'Fr\u00fche Radiation der Bennettitales', body: 'Dokumentation bennettitaleaner Bl\u00e4tter aus dem Perm des \u00e4quatorialen Pangaea \u2014 der Ursprung dieser ikonischen mesozoischen Gymnospermengruppe reicht damit bis ins Pal\u00e4ozoikum zur\u00fcck.', tags: ['Bennettitales', 'Gymnospermen'] },
-            { tag: 'PROJEKT 04', title: '\u0398\u03ae\u03ba\u03b7 [Theca] \u2014 eine Fossilien-Sammlungsdatenbank', body: 'Ein eigens entwickeltes Verwaltungssystem f\u00fcr pal\u00e4obotanische Sammlungen: Mehrfachbestimmungen, hierarchische Standortverwaltung mit QR-Etiketten, f\u00e4lschungssicheres Audit-Log und erweiterte taxonomische sowie stratigraphische Suche \u2014 als Ersatz f\u00fcr tabellenbasierte Kuratierung.', tags: ['PostgreSQL', 'FastAPI', 'React'], href: 'https://fossil-db.up.railway.app/', linkLabel: 'Live-Demo' }
+            { tag: 'PROJEKT 04', title: '\u0398\u03ae\u03ba\u03b7 [Theca] \u2014 eine Fossilien-Sammlungsdatenbank', body: 'Ein eigens entwickeltes Verwaltungssystem f\u00fcr pal\u00e4obotanische Sammlungen, konzipiert f\u00fcr kleine bis mittelgro\u00dfe Sammlungen (\u2264100.000 Objekte): Mehrfachbestimmungen, hierarchische Standortverwaltung mit QR-Etiketten, f\u00e4lschungssicheres Audit-Log und erweiterte taxonomische sowie stratigraphische Suche \u2014 als Ersatz f\u00fcr tabellenbasierte Kuratierung.', tags: ['PostgreSQL', 'FastAPI', 'React'], href: 'https://fossil-db.up.railway.app/', linkLabel: 'Live-Demo' }
           ]
         },
         cv: {
           kicker: 'Lebenslauf', title: 'Dr. Patrick Blomenkemper',
           summary: 'Pal\u00e4obotaniker mit Schwerpunkt Kutikelanalyse sp\u00e4tpal\u00e4ozoischer und mesozoischer Gymnospermen sowie des Florenwandels an der Perm-Trias-Grenze.',
           fieldLabel: 'Fach', field: 'Pal\u00e4obotanik · Palynologie',
-          affLabel: 'Institution', affiliation: 'Institut f\u00fcr Geologie & Pal\u00e4ontologie \u2013 Pal\u00e4obotanik, Universit\u00e4t M\u00fcnster', download: 'Vollst\u00e4ndigen Lebenslauf herunterladen',
+          download: 'Vollst\u00e4ndigen Lebenslauf herunterladen',
           blocks: [
             { heading: 'Ausbildung', items: [
               { when: 'Dr.', what: 'Promotion in Pal\u00e4obotanik', where: 'Universit\u00e4t M\u00fcnster \u2014 Perm-Trias-Floren Jordaniens' },
@@ -496,51 +448,9 @@ class Component extends DCLogic {
     };
   }
 
-  _steps() {
-    return {
-      en: [
-        { tag: '252 Ma · the end-Permian Mass extinction', head: 'The worst day the Earth ever had', body: 'A quarter of a billion years ago, the planet nearly died. Volcanoes in Siberia burned for thousands of years, the air and oceans turned toxic and hot. Up to nine in ten sea creatures vanished. We call it the Great Dying.', vis: 0, ma: '252' },
-        { tag: '252 Ma · Plants on land', head: 'Not everyone shared equally', body: 'Animals were devastated. Plants, strangely, not as much. Whole forests bent but did not break. To find out why, you have to look not at what died — but at what was already quietly changing.', vis: 0, ma: '252' },
-        { tag: 'Today - dead sea region, Jordan', head: 'A dry riverbank by the Dead Sea', body: 'On the shores of the Dead Sea in Jordan lies the Umm Irna Formation: the fossilised remains of a hot, seasonally dry lowland that sat almost on the equator, right before the extinction.', vis: 1, ma: 'Today' },
-        { tag: 'The rock remembers', head: 'Leaves that never fully died', body: 'The plant fossils here are astonishing. The leaves are essentially mummified \u2014 their waxy skin, the cuticle, peels straight off the rock. Under the microscope you can still see the individual pores they once breathed through.', vis: 1, ma: 'Today' },
-        { tag: 'The surprise', head: 'Plants that shouldn\u2019t exist yet', body: 'Among them we found Dicroidium, Bennettitales and podocarp conifers \u2014 plants everyone thought only appeared after the extinction, in the age of dinosaurs. Here they were, millions of years too early.', vis: 2, ma: 'Today' },
-        { tag: 'The idea', head: 'A hidden cradle of evolution', body: 'The harsh, seasonal tropics weren\u2019t just a place things died \u2014 they were a workshop where new kinds of plants were being invented. When the catastrophe cleared the stage, these newcomers were ready to inherit the world.', vis: 2, ma: 'Today' },
-        { tag: 'Why it matters', head: 'Extinction, and reinvention', body: 'This changes how we picture mass extinctions. They are endings, yes \u2014 but the seeds of what comes next are often already growing at the edges, in the difficult places nobody was looking.', vis: 2, ma: 'Today' }
-      ],
-      de: [
-        { tag: '252 Ma \u00b7 Ende-Perm', head: 'Der schlimmste Tag der Erdgeschichte', body: 'Vor einer Viertelmilliarde Jahren starb der Planet beinahe. Vulkane in Sibirien brannten \u00fcber Jahrtausende, Luft und Ozeane wurden hei\u00df und giftig. Bis zu neun von zehn Meerestieren verschwanden. Wir nennen es das Gro\u00dfe Sterben.', vis: 0, ma: '252' },
-        { tag: '252 Ma \u00b7 an Land', head: 'Doch die Pflanzen h\u00fcteten ihr Geheimnis', body: 'Die Tierwelt wurde verw\u00fcstet. Die Pflanzen seltsamerweise nicht. Ganze W\u00e4lder bogen sich, brachen aber nicht. Um zu verstehen warum, muss man nicht auf das Sterben schauen \u2014 sondern auf das, was sich l\u00e4ngst leise ver\u00e4nderte.', vis: 0, ma: '252' },
-        { tag: 'Die Spur \u00b7 Jordanien', head: 'Ein trockenes Flussufer am Toten Meer', body: 'An den Ufern des Toten Meeres in Jordanien liegt die Umm-Irna-Formation: die versteinerten Reste eines hei\u00dfen, saisonal trockenen Tieflands, das fast auf dem \u00c4quator lag \u2014 kurz vor dem Massensterben.', vis: 1, ma: 'Heute' },
-        { tag: 'Der Stein erinnert sich', head: 'Bl\u00e4tter, die nie ganz starben', body: 'Die Pflanzenfossilien hier sind erstaunlich. Die Bl\u00e4tter sind praktisch mumifiziert \u2014 ihre wachsartige Haut, die Kutikula, l\u00f6st sich direkt vom Gestein. Unter dem Mikroskop sieht man noch die Poren, durch die sie einst atmeten.', vis: 1, ma: 'Heute' },
-        { tag: 'Die \u00dcberraschung', head: 'Pflanzen, die es noch nicht geben d\u00fcrfte', body: 'Darunter fanden wir Dicroidium, Bennettitales und Podocarpaceen \u2014 Pflanzen, die angeblich erst nach dem Massensterben auftauchten, im Zeitalter der Dinosaurier. Hier waren sie, Millionen Jahre zu fr\u00fch.', vis: 2, ma: 'Heute' },
-        { tag: 'Die Idee', head: 'Eine verborgene Wiege der Evolution', body: 'Die rauen, saisonalen Tropen waren nicht nur ein Ort des Sterbens \u2014 sie waren eine Werkstatt, in der neue Pflanzenarten erfunden wurden. Als die Katastrophe die B\u00fchne r\u00e4umte, waren diese Neulinge bereit, die Welt zu erben.', vis: 2, ma: 'Heute' },
-        { tag: 'Warum es z\u00e4hlt', head: 'Aussterben und Neuerfindung', body: 'Das ver\u00e4ndert unser Bild von Massenaussterben. Sie sind Enden, ja \u2014 doch die Saat des N\u00e4chsten w\u00e4chst oft schon an den R\u00e4ndern, an den schwierigen Orten, an die niemand geschaut hat.', vis: 2, ma: 'Heute' }
-      ]
-    };
-  }
-
   _pubs() {
     // Publication list is loaded from content/publications.js — edit that file.
     return this.state.pubData || [];
-  }
-
-  _pubsUnused() {
-    return [
-      { year: '2025', title: 'Cretaceous amber of Ecuador unveils new insights into South America\u2019s Gondwanan forests', authors: 'Delcl\u00f2s X., Pe\u00f1alver E., Jaramillo C., Cadena E., Menor-Salv\u00e1n C., Rom\u00e1n J.L., Casta\u00f1o-Cardona R.F., Peris D., Carvalho M., Quiroz-Cabascango D., Carvalho M.R., Blomenkemper P., Herrera F., Santamarina P., Santer M., Carrera G., Sol\u00f3rzano-Kraemer M.M.', venue: 'Communications Earth & Environment', href: 'https://doi.org/10.1038/s43247-025-02625-2', link: 'DOI' },
-      { year: '2025', title: 'The Late Permian (Changhsingian) age of the Umm Irna Formation, Dead Sea region, Jordan. Comment on: Triassic sporomorph data for the Umm Irna Formation (Ahmad et al.)', authors: 'Kerp H., Abu Hamad A., Stephenson M.H., Jardine P.E., Blomenkemper P., Bomfleur B.', venue: 'Neues Jahrbuch für Geologie und Paläontologie, Abhandlungen', href: 'https://doi.org/10.1127/njgpa/1254', link: 'DOI' },
-      { year: '2024', title: 'Palynological variability within the Permian (Changhsingian) Umm Irna Formation (Jordan): implications for biostratigraphy and fluid-flow character in alluvial formations', authors: 'Stephenson M.H., Bomfleur B., Jardine P.E., Kerp H., Blomenkemper P., B\u00e4umer R., Abu Hamad A., Schneider J.W.', venue: 'Palynology', href: 'https://doi.org/10.1080/01916122.2024.2388134', link: 'DOI' },
-      { year: '2022', title: 'Rhabdotaenia \u2014 a typical Gondwanan leaf from the upper Permian of Jordan', authors: 'Blomenkemper P., Kerp H., Abu Hamad A., Bomfleur B.', venue: 'Alcheringa: An Australasian Journal of Palaeontology', href: 'https://doi.org/10.1080/03115518.2022.2028899', link: 'DOI' },
-      { year: '2022', title: 'In search of the correspondence between in situ and dispersed pollen', authors: 'Zavialova N., Blomenkemper P., Kerp H., Bomfleur B., Nosova N.', venue: 'Review of Palaeobotany and Palynology', href: 'https://doi.org/10.1016/j.revpalbo.2022.104682', link: 'DOI' },
-      { year: '2021', title: 'Saportaea Fontaine et White 1880 \u2014 an enigmatic, long-ranging, widely distributed but rare type of late Palaeozoic and early Mesozoic foliage', authors: 'Kerp H., Blomenkemper P., Abu Hamad A., Bomfleur B.', venue: 'Review of Palaeobotany and Palynology', href: 'https://doi.org/10.1016/j.revpalbo.2021.104542', link: 'DOI' },
-      { year: '2021', title: 'The fossil flora of the Dead Sea region, Jordan \u2014 a late Permian Garden of Delights', authors: 'Kerp H., Blomenkemper P., Abu Hamad A., Bomfleur B.', venue: 'Journal of Palaeosciences', href: 'https://doi.org/10.54991/jop.2021.12', link: 'DOI', plain: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. (Placeholder \u2014 the plain-language summary of this study will go here.)', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.'] },
-      { year: '2021', title: 'Bennettitalean leaves from the Permian of equatorial Pangea \u2014 the early radiation of an iconic Mesozoic gymnosperm group', authors: 'Blomenkemper P., B\u00e4umer R., Backer M., Abu Hamad A., Wang J., Kerp H., Bomfleur B.', venue: 'Frontiers in Earth Science', href: 'https://doi.org/10.3389/feart.2021.652699', link: 'DOI', plain: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. (Placeholder \u2014 the plain-language summary of this study will go here.)', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.'] },
-      { year: '2020', title: 'Contributions towards whole-plant reconstructions of Dicroidium plants (Corystospermales) from the Permian of Jordan', authors: 'Blomenkemper P., Kerp H., Abu Hamad A., Bomfleur B.', venue: 'Review of Palaeobotany and Palynology', href: 'https://doi.org/10.1016/j.revpalbo.2020.104210', link: 'DOI', plain: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. (Placeholder \u2014 the plain-language summary of this study will go here.)', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.'] },
-      { year: '2019', title: 'A treasure trove of peculiar Permian plant fossils', authors: 'Blomenkemper P., Kerp H., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-019-00489-4', link: 'DOI' },
-      { year: '2019', title: 'Cryptokerpia sarlaccophora gen. et sp. nov., an enigmatic plant fossil from the Late Permian Umm Irna Formation of Jordan', authors: 'Blomenkemper P., Abu Hamad A., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-019-00466-x', link: 'DOI' },
-      { year: '2018', title: 'A hidden cradle of plant evolution in Permian tropical lowlands', authors: 'Blomenkemper P., Kerp H., Abu Hamad A., DiMichele W.A., Bomfleur B.', venue: 'Science', href: 'https://doi.org/10.1126/science.aau4061', link: 'DOI', plain: ['Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. (Placeholder \u2014 the plain-language summary of this study will go here.)', 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.'] },
-      { year: '2018', title: 'Polar regions of the Mesozoic\u2013Palaeogene greenhouse world as refugia for relict plant groups', authors: 'Bomfleur B., Blomenkemper P., Kerp H., McLoughlin S.', venue: 'Transformative Palaeobotany', href: 'https://doi.org/10.1016/B978-0-12-813012-4.00024-3', link: 'DOI' },
-      { year: '2017', title: 'Dicroidium bandelii sp. nov. (corystospermalean foliage) from the Permian of Jordan', authors: 'Abu Hamad A., Blomenkemper P., Kerp H., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-017-0384-2', link: 'DOI' }
-    ];
   }
 
   _outreach() {
@@ -548,44 +458,10 @@ class Component extends DCLogic {
     return this.state.outreachData || [];
   }
 
-  // Which image file(s) each story scene shows. One image by default;
-  // list suffixes (e.g. ['a','b']) to stack several images in one scene.
-  // Files live in story_images/ as story_00N.png or story_00Na.png etc.
-  _storyImages(n) {
-    const multi = { 4: ['a', 'b'], 5: ['a', 'b'] };
-    const base = 'story_images/story_' + String(n).padStart(3, '0');
-    return multi[n] ? multi[n].map(s => base + s + '.png') : [base + '.png'];
-  }
-
   renderVals() {
     const lang = this.state.lang;
     const content = this._content();
     const c = content[lang] || content.en;
-    const ph = [
-      'Permian landscape / volcanic scene (wide)',
-      'Surviving forest / living plants',
-      'Dead Sea outcrop / Jordan field site',
-      'Mummified leaf on rock',
-      'Dicroidium fossil frond',
-      'Cuticle under microscope / reconstruction',
-      'Recovering landscape (wide)'
-    ];
-    // Build one "frame" per image. A scene with several images becomes several
-    // frames that share its text — as you scroll, the images crossfade one into
-    // the next, each shown full-frame.
-    const rawSteps = this._steps()[lang] || this._steps().en;
-    const frames = [];
-    rawSteps.forEach((s, i) => {
-      this._storyImages(i + 1).forEach((img, j) => {
-        frames.push({ ...s, img: img, hasText: j === 0, bodyNode: this._ital(s.body) });
-      });
-    });
-    const active = Math.min(this.state.activeStep, frames.length - 1);
-    frames.forEach((f, idx) => { f.opacity = idx === active ? 1 : 0; f.pe = idx === active ? 'auto' : 'none'; });
-    const activeMa = frames[active].ma;
-    const isToday = activeMa === 'Today' || activeMa === 'Heute';
-    const activeAgo = isToday ? '' : c.story.agoLabel;
-    const activeMaSize = isToday ? 'clamp(38px,6.8vw,90px)' : 'clamp(48px,9vw,120px)';
     const researchProjects = ((c.research && c.research.projects) || []).map(p => ({
       ...p,
       titleNode: this._ital(p.title),
@@ -597,18 +473,21 @@ class Component extends DCLogic {
 
     return {
       c,
-      frames,
       researchProjects,
-      activeMa,
-      activeAgo,
-      activeMaSize,
+      highlights: (this.state.highlights || []).map(h => ({
+        ...h,
+        open: () => this.setState({ lightboxOpen: true, lightboxSrc: 'story_images/' + h.img, lightboxCaption: h.caption })
+      })),
+      lightboxOpen: this.state.lightboxOpen,
+      lightboxSrc: this.state.lightboxSrc,
+      lightboxCaption: this.state.lightboxCaption,
+      closeLightbox: () => this.setState({ lightboxOpen: false }),
       pubs: this._pubs().map(p => ({ ...p, link: p.link || 'DOI', titleNode: this._ital(p.title), hasPlain: typeof p.plain === 'string' && p.plain.length > 0, openPlain: (typeof p.plain === 'string' && p.plain.length > 0) ? (() => this._loadPlain(p.plain, this._ital(p.title))) : null })),
       outreach: this._outreach().map(p => ({ ...p, titleNode: this._ital(p.title) })),
       plainOpen: this.state.plainOpen,
       plainTitleNode: this.state.plainTitleNode,
       plainParas: this.state.plainParas,
       closePlain: () => this.setState({ plainOpen: false }),
-      progressPct: Math.round(this.state.progress * 100) + '%',
       setEn: () => { try { localStorage.setItem('pb_lang', 'en'); } catch (e) {} this.setState({ lang: 'en' }); },
       setDe: () => { try { localStorage.setItem('pb_lang', 'de'); } catch (e) {} this.setState({ lang: 'de' }); },
       enBtnStyle: lang === 'en' ? activeBtn : idleBtn,

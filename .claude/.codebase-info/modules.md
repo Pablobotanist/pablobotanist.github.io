@@ -1,6 +1,6 @@
 # Modules
 
-*Last Updated: 2026-07-27*
+*Last Updated: 2026-07-28*
 
 ## `support.js` — dc-runtime
 
@@ -52,6 +52,17 @@ Current files:
 - `dicroidium_whole_plant.md` — RevPalPalyn 2020
 - `bennettitalean_leaves.md` — Frontiers 2021
 - `garden_of_delights.md` — JoPalaeoSci 2021
+- `2026_coalballs.md` — Geological Curator (in press)
+
+---
+
+## `content/highlights.md` — Story-highlights gallery data
+
+Fetched once at mount (`fetch('content/highlights.md')`), parsed by `_parseHighlights()` into
+`state.highlights`. Format: blocks introduced by `### <filename>` (a file in `story_images/`),
+followed by a caption paragraph shown in the lightbox when that image is clicked. Order in the
+file = order shown in the gallery. Swapping a picture only requires replacing the file in
+`story_images/` with the same name — no code or content-file changes needed.
 
 ---
 
@@ -63,11 +74,9 @@ The `Component extends DCLogic` class defined at the bottom of the HTML file. Ke
 |--------|---------|
 | `renderVals()` | Returns all template bindings; called on every state change |
 | `_content()` | Returns bilingual (EN/DE) copy object |
-| `_steps()` | Returns bilingual scroll-story step array |
-| `_storyImages(n)` | Returns image path(s) for story scene `n`; handles multi-image scenes |
-| `updateStory()` | Scroll handler — finds active story step, updates progress bar |
+| `_parseHighlights(txt)` | Parses `content/highlights.md` into `[{ img, caption }, ...]` |
 | `_ital(str)` | Italicises genus names; returns a string or a React element |
 | `_loadPlain(key, titleNode)` | Fetches and displays a plain-language summary in the drawer |
-| `_applyResponsive()` | Adjusts grid layouts on resize (breakpoint: 860 px) |
+| `_applyResponsive()` | Adjusts the CV grid layout on resize (breakpoint: 860 px) |
 
-State shape: `{ lang, activeStep, progress, plainOpen, plainTitleNode, plainParas, pubData, outreachData }`
+State shape: `{ lang, plainOpen, plainTitleNode, plainParas, pubData, outreachData, highlights, lightboxOpen, lightboxSrc, lightboxCaption }`
