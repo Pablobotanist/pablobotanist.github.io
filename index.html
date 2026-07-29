@@ -235,8 +235,10 @@
   <!-- ===== IMAGE LIGHTBOX ===== -->
   <sc-if value="{{ lightboxOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px;background:rgba(15,12,8,0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);cursor:zoom-out;animation:pbOverlayIn 0.28s ease both">
+      <button type="button" onClick="{{ prevLightbox }}" aria-label="Previous image" style="position:fixed;left:24px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,238,226,0.3);background:rgba(43,36,28,0.55);color:#f4eee2;font-size:20px;line-height:1;cursor:pointer" style-hover="background:rgba(43,36,28,0.8)">‹</button>
       <img src="{{ lightboxSrc }}" alt="" style="max-width:88vw;max-height:72vh;border-radius:16px;box-shadow:0 40px 100px rgba(0,0,0,0.55);animation:pbLightboxIn 0.28s ease both">
       <div style="max-width:640px;text-align:center;font-size:14.5px;line-height:1.5;color:rgba(244,238,226,0.88);background:rgba(43,36,28,0.55);border:1px solid rgba(244,238,226,0.16);border-radius:10px;padding:12px 20px;animation:pbLightboxIn 0.34s ease both">{{ lightboxCaption }}</div>
+      <button type="button" onClick="{{ nextLightbox }}" aria-label="Next image" style="position:fixed;right:24px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,238,226,0.3);background:rgba(43,36,28,0.55);color:#f4eee2;font-size:20px;line-height:1;cursor:pointer" style-hover="background:rgba(43,36,28,0.8)">›</button>
     </div>
   </sc-if>
 
@@ -244,7 +246,15 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:820}}">
 class Component extends DCLogic {
-  state = { lang: 'en', plainOpen: false, plainTitleNode: null, plainParas: [], pubData: [], outreachData: [], highlights: [], lightboxOpen: false, lightboxSrc: '', lightboxCaption: '' };
+  state = { lang: 'en', plainOpen: false, plainTitleNode: null, plainParas: [], pubData: [], outreachData: [], highlights: [], lightboxOpen: false, lightboxSrc: '', lightboxIndex: 0, lightboxCaption: '' };
+
+  _showLightbox(i) {
+    const list = this.state.highlights || [];
+    if (!list.length) return;
+    const idx = ((i % list.length) + list.length) % list.length;
+    const h = list[idx];
+    this.setState({ lightboxOpen: true, lightboxIndex: idx, lightboxSrc: 'story_images/' + h.img, lightboxCaption: this._ital(h.caption) });
+  }
 
   componentDidMount() {
     try { const l = localStorage.getItem('pb_lang'); if (l === 'en' || l === 'de') this.setState({ lang: l }); } catch (e) {}
@@ -326,7 +336,7 @@ class Component extends DCLogic {
   _content() {
     return {
       en: {
-        nav: { role: 'Palaeobotanist · PhD', research: 'Research', cv: 'CV', pubs: 'Publications', contact: 'Contact' },
+        nav: { role: 'Palaeobotanist · PhD', research: 'Research', cv: 'CV', pubs: 'Publications & Plain language', contact: 'Contact' },
         hero: {
           kicker: 'Palaeobotany · Deep-time plant evolution',
           title: 'Exploring the last words of vanished forests.',
@@ -387,7 +397,7 @@ class Component extends DCLogic {
         }
       },
       de: {
-        nav: { role: 'Pal\u00e4obotaniker · Dr.', research: 'Forschung', cv: 'Lebenslauf', pubs: 'Publikationen', contact: 'Kontakt' },
+        nav: { role: 'Pal\u00e4obotaniker · Dr.', research: 'Forschung', cv: 'Lebenslauf', pubs: 'Publikationen & Klartext', contact: 'Kontakt' },
         hero: {
           kicker: 'Pal\u00e4obotanik · Pflanzenevolution der Erdgeschichte',
           title: 'Die letzten Worte verschwundener W\u00e4lder lesen.',
@@ -476,14 +486,16 @@ class Component extends DCLogic {
     return {
       c,
       researchProjects,
-      highlights: (this.state.highlights || []).map(h => ({
+      highlights: (this.state.highlights || []).map((h, i) => ({
         ...h,
-        open: () => this.setState({ lightboxOpen: true, lightboxSrc: 'story_images/' + h.img, lightboxCaption: this._ital(h.caption) })
+        open: () => this._showLightbox(i)
       })),
       lightboxOpen: this.state.lightboxOpen,
       lightboxSrc: this.state.lightboxSrc,
       lightboxCaption: this.state.lightboxCaption,
       closeLightbox: () => this.setState({ lightboxOpen: false }),
+      prevLightbox: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this._showLightbox(this.state.lightboxIndex - 1); },
+      nextLightbox: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this._showLightbox(this.state.lightboxIndex + 1); },
       pubs: this._pubs().map(p => ({ ...p, link: p.link || 'DOI', titleNode: this._ital(p.title), hasPlain: typeof p.plain === 'string' && p.plain.length > 0, openPlain: (typeof p.plain === 'string' && p.plain.length > 0) ? (() => this._loadPlain(p.plain, this._ital(p.title))) : null })),
       outreach: this._outreach().map(p => ({ ...p, titleNode: this._ital(p.title) })),
       plainOpen: this.state.plainOpen,

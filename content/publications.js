@@ -44,7 +44,7 @@ export const publications = [
 
   { year: '2019', title: 'A treasure trove of peculiar Permian plant fossils', authors: 'Blomenkemper P., Kerp H., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-019-00489-4', link: 'DOI' },
 
-  { year: '2019', title: 'Cryptokerpia sarlaccophora gen. et sp. nov., an enigmatic plant fossil from the Late Permian Umm Irna Formation of Jordan', authors: 'Blomenkemper P., Abu Hamad A., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-019-00466-x', link: 'DOI', plain: '2019_Cryptokerpia' },
+  { year: '2019', title: 'Cryptokerpia sarlaccophora gen. et sp. nov., an enigmatic plant fossil from the Late Permian Umm Irna Formation of Jordan', authors: 'Blomenkemper P., Abu Hamad A., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-019-00466-x', link: 'DOI', plain: '2019_cryptokerpia' },
 
   { year: '2018', title: 'A hidden cradle of plant evolution in Permian tropical lowlands', authors: 'Blomenkemper P., Kerp H., Abu Hamad A., DiMichele W.A., Bomfleur B.', venue: 'Science', href: 'https://doi.org/10.1126/science.aau4061', link: 'DOI', plain: '2018_cradle' },
 
