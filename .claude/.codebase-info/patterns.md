@@ -1,6 +1,16 @@
 # Patterns
 
-*Last Updated: 2026-07-27*
+*Last Updated: 2026-08-02*
+
+## SEO / social metadata
+
+Because the page body is client-side rendered by dc-runtime (React), the raw HTML a crawler first
+sees is nearly empty. All discovery metadata therefore lives in the **static `<head>`** of
+`index.html` (outside `<x-dc>`/`<helmet>`, so it is present without running JS): `<title>`, meta
+description/keywords/robots, `<link rel="canonical">`, Open Graph + Twitter card tags, and a
+JSON-LD `Person` schema whose `sameAs` links the site to ORCID / ResearchGate / Google Scholar.
+`robots.txt` and `sitemap.xml` at the repo root support crawler discovery. Note the `<helmet>` block
+inside `<x-dc>` is JS-rendered and thus unsuitable for crawler-critical tags.
 
 ## Templating — dc-runtime
 

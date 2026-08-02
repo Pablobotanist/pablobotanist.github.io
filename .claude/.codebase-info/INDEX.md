@@ -1,6 +1,6 @@
 # Patrick Blomenkemper — Personal Website: Codebase Map
 
-*Last Updated: 2026-07-10*
+*Last Updated: 2026-08-02*
 
 Single-page academic website for a palaeobotanist. One `.dc.html` file powered by the **dc-runtime** React-based templating framework. No build step for content edits — open the HTML file directly (or serve it) and edit the content files.
 

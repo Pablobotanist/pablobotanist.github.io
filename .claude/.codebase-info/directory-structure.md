@@ -1,13 +1,16 @@
 # Directory Structure
 
-*Last Updated: 2026-07-10*
+*Last Updated: 2026-08-02*
 
 ```
 personal_website/
-├── index.html   ← THE page: template + component logic + all copy
+├── index.html   ← THE page: template + component logic + all copy; static <head> holds SEO/OG/JSON-LD
 ├── support.js                     ← dc-runtime compiled bundle (do not edit)
 ├── image-slot.js                  ← image-placeholder web component (design scaffold)
-├── Patrick-Blomenkemper-CV.pdf    ← (not yet present) — place here for the CV download button
+├── robots.txt                     ← crawler directives; points to sitemap
+├── sitemap.xml                    ← single-URL sitemap for search engines
+├── Patrick-Blomenkemper-CV.pdf    ← linked by the CV download button
+├── Patrick-Blomenkemper-CV.docx   ← editable CV source
 │
 ├── content/
 │   ├── publications.js            ← ES module: peer-reviewed pubs + outreach entries
@@ -30,5 +33,6 @@ personal_website/
 
 - `story_images/` naming convention: `story_00N.png` (single) or `story_00Na.png` + `story_00Nb.png` (multi). The `_storyImages()` method in the component controls which scenes are multi-image.
 - Image fallback: if `.png` is missing, `support.js` tries `.jpg` (and vice-versa).
-- The CV PDF (`Patrick-Blomenkemper-CV.pdf`) is linked by the "Download full CV" button — drop the file in the project root to activate it.
+- The CV PDF (`Patrick-Blomenkemper-CV.pdf`) is linked by the "Download full CV" button; `.docx` is the editable source.
+- `robots.txt` / `sitemap.xml` are served at the site root by GitHub Pages (`https://pablobotanist.github.io/`). Update the `<loc>`/`Sitemap:` URLs if the domain changes.
 - No `node_modules/`, no lockfiles, no build artifacts checked in.
