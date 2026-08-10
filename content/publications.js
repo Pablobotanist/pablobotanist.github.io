@@ -42,9 +42,9 @@ export const publications = [
 
   { year: '2021', title: 'Bennettitalean leaves from the Permian of equatorial Pangea \u2014 the early radiation of an iconic Mesozoic gymnosperm group', authors: 'Blomenkemper P., B\u00e4umer R., Backer M., Abu Hamad A., Wang J., Kerp H., Bomfleur B.', venue: 'Frontiers in Earth Science ', href: 'https://doi.org/10.3389/feart.2021.652699', link: 'DOI', plain: '2021_bennettitalean_leaves' },
 
-  { year: '2020', title: 'Contributions towards whole-plant reconstructions of Dicroidium plants (Umkomasiaceae) from the Permian of Jordan', authors: 'Blomenkemper P., Kerp H., Abu Hamad A., Bomfleur B.', venue: 'Review of Palaeobotany and Palynology', href: 'https://doi.org/10.1016/j.revpalbo.2020.104210', link: 'DOI', plain: '2020_dicroidium_whole_plant' },
-
   { year: '2021', title: 'A lyginopterid pollen organ from the upper Permian of the Dead Sea region', authors: 'Zavialova N., Blomenkemper P., Kerp H., Abu Hamad A., Bomfleur B.', venue: 'Grana', href: 'https://doi.org/10.1080/00173134.2020.1772360', link: 'DOI' },
+
+  { year: '2020', title: 'Contributions towards whole-plant reconstructions of Dicroidium plants (Umkomasiaceae) from the Permian of Jordan', authors: 'Blomenkemper P., Kerp H., Abu Hamad A., Bomfleur B.', venue: 'Review of Palaeobotany and Palynology', href: 'https://doi.org/10.1016/j.revpalbo.2020.104210', link: 'DOI', plain: '2020_dicroidium_whole_plant' },
 
   { year: '2019', title: 'A treasure trove of peculiar Permian plant fossils', authors: 'Blomenkemper P., Kerp H., Bomfleur B.', venue: 'PalZ', href: 'https://doi.org/10.1007/s12542-019-00489-4', link: 'DOI' },
 
